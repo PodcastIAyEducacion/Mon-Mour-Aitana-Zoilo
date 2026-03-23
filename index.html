@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mon Amour – Infografía Musical</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --rosa:    #FF4E9A;
+    --lila:    #9B5DE5;
+    --azul:    #00B4D8;
+    --amarillo:#FFD60A;
+    --verde:   #06D6A0;
+    --naranja: #FF8C42;
+    --blanco:  #FFFDF9;
+    --oscuro:  #1A1240;
+  }
+
+  body {
+    background: var(--blanco);
+    font-family: 'Nunito', sans-serif;
+    color: var(--oscuro);
+    padding: 0;
+  }
+
+  /* ── CABECERA ───────────────────────────── */
+  header {
+    background: linear-gradient(135deg, var(--lila) 0%, var(--rosa) 60%, var(--naranja) 100%);
+    padding: 40px 30px 30px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '♪ ♫ ♪ ♫ ♪ ♫ ♪ ♫ ♪ ♫ ♪ ♫ ♪ ♫';
+    position: absolute; top: 8px; left: 0; right: 0;
+    font-size: 18px; color: rgba(255,255,255,0.35);
+    letter-spacing: 6px; white-space: nowrap; overflow: hidden;
+  }
+  header::after {
+    content: '♫ ♪ ♫ ♪ ♫ ♪ ♫ ♪ ♫ ♪ ♫ ♪ ♫ ♪';
+    position: absolute; bottom: 8px; left: 0; right: 0;
+    font-size: 18px; color: rgba(255,255,255,0.35);
+    letter-spacing: 6px; white-space: nowrap; overflow: hidden;
+  }
+  .titulo-cancion {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(42px, 9vw, 80px);
+    color: #fff;
+    text-shadow: 3px 4px 0 rgba(0,0,0,0.2);
+    line-height: 1;
+  }
+  .titulo-cancion span { color: var(--amarillo); }
+  .subtitulo-header {
+    font-size: clamp(14px, 3vw, 20px);
+    color: rgba(255,255,255,0.92);
+    font-weight: 700;
+    margin-top: 8px;
+    letter-spacing: 1px;
+  }
+  .badge-genero {
+    display: inline-block;
+    background: var(--amarillo);
+    color: var(--oscuro);
+    font-family: 'Fredoka One', cursive;
+    font-size: 15px;
+    padding: 4px 16px;
+    border-radius: 30px;
+    margin-top: 14px;
+    letter-spacing: 1px;
+  }
+
+  /* ── GRID PRINCIPAL ─────────────────────── */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    padding: 30px 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* ── TARJETAS ───────────────────────────── */
+  .card {
+    border-radius: 22px;
+    padding: 26px 24px 22px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.10);
+  }
+  .card::after {
+    content: attr(data-emoji);
+    position: absolute;
+    right: 18px; top: 14px;
+    font-size: 44px;
+    opacity: 0.18;
+    line-height: 1;
+    pointer-events: none;
+  }
+  .card-titulo {
+    font-family: 'Fredoka One', cursive;
+    font-size: 20px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-titulo .icon { font-size: 24px; }
+  .card p, .card li {
+    font-size: 15px;
+    line-height: 1.6;
+    font-weight: 600;
+  }
+  .card ul { padding-left: 18px; }
+  .card li { margin-bottom: 6px; }
+
+  /* Colores por tarjeta */
+  .c-rosa    { background: #FFF0F7; border: 3px solid var(--rosa); }
+  .c-lila    { background: #F3EEFF; border: 3px solid var(--lila); }
+  .c-azul    { background: #E8F8FC; border: 3px solid var(--azul); }
+  .c-verde   { background: #E6FBF5; border: 3px solid var(--verde); }
+  .c-naranja { background: #FFF4EC; border: 3px solid var(--naranja); }
+  .c-amarillo{ background: #FFFBE6; border: 3px solid var(--amarillo); }
+
+  .c-rosa    .card-titulo { color: var(--rosa); }
+  .c-lila    .card-titulo { color: var(--lila); }
+  .c-azul    .card-titulo { color: #0077A8; }
+  .c-verde   .card-titulo { color: #028A6A; }
+  .c-naranja .card-titulo { color: var(--naranja); }
+  .c-amarillo .card-titulo{ color: #B88A00; }
+
+  /* Pill de dato */
+  .pill {
+    display: inline-block;
+    border-radius: 30px;
+    padding: 5px 14px;
+    font-size: 14px;
+    font-weight: 800;
+    margin: 3px 2px;
+  }
+  .pill-rosa    { background: var(--rosa);    color: #fff; }
+  .pill-lila    { background: var(--lila);    color: #fff; }
+  .pill-azul    { background: var(--azul);    color: #fff; }
+  .pill-verde   { background: var(--verde);   color: #fff; }
+  .pill-naranja { background: var(--naranja); color: #fff; }
+  .pill-amarillo{ background: var(--amarillo);color: var(--oscuro); }
+
+  /* Tarjeta ANCHA (full-width) */
+  .card-wide { grid-column: 1 / -1; }
+
+  /* Curiosidades en lista horizontal */
+  .curiosidades-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin-top: 6px;
+  }
+  .curio-item {
+    background: rgba(255,255,255,0.7);
+    border-radius: 14px;
+    padding: 14px 14px 12px;
+    border: 2px solid rgba(155, 93, 229, 0.3);
+  }
+  .curio-item .curio-emoji { font-size: 28px; display: block; margin-bottom: 6px; }
+  .curio-item p { font-size: 13.5px; line-height: 1.5; font-weight: 600; }
+
+  /* Idiomas */
+  .idiomas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .idioma-card {
+    background: rgba(255,255,255,0.7);
+    border-radius: 14px;
+    padding: 12px 10px;
+    text-align: center;
+    border: 2px solid rgba(0,180,216,0.3);
+  }
+  .idioma-flag { font-size: 30px; }
+  .idioma-nombre { font-family: 'Fredoka One', cursive; font-size: 13px; color: #0077A8; margin: 4px 0 2px; }
+  .idioma-frase { font-size: 12px; font-weight: 700; color: var(--oscuro); font-style: italic; }
+
+  /* ── PIE ─────────────────────────────────── */
+  footer {
+    background: var(--oscuro);
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+    padding: 16px 20px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+  footer strong { color: rgba(255,255,255,0.9); }
+</style>
+</head>
+<body>
+
+<!-- CABECERA -->
+<header>
+  <div class="titulo-cancion">🎵 <span>Mon Amour</span></div>
+  <div class="subtitulo-header">Zzoilo &amp; Aitana</div>
+  <div class="badge-genero">🎤 Pop español · Infografía musical</div>
+</header>
+
+<!-- GRID DE TARJETAS -->
+<div class="grid">
+
+  <!-- 1. ARTISTAS -->
+  <div class="card c-rosa" data-emoji="🎤">
+    <div class="card-titulo"><span class="icon">🎤</span> ¿Quiénes la cantan?</div>
+    <p><strong>Zzoilo</strong> (su nombre real es Zoilo Tuñón Rosa) es un cantante valenciano nacido en el año 2000. Empezó a tocar el violín con 6 años y también estudió guitarra y ukelele.</p>
+    <br>
+    <p><strong>Aitana</strong> (Aitana Ocaña Morales) es una cantante catalana muy conocida, famosa por participar en el programa de televisión <em>Operación Triunfo</em>.</p>
+  </div>
+
+  <!-- 2. AUTORES -->
+  <div class="card c-lila" data-emoji="✍️">
+    <div class="card-titulo"><span class="icon">✍️</span> ¿Quién escribió la canción?</div>
+    <p>La letra y la música fueron escritas por tres personas:</p>
+    <br>
+    <div>
+      <span class="pill pill-lila">Zzoilo</span>
+      <span class="pill pill-rosa">Aitana</span>
+      <span class="pill pill-lila">VGBases (Víctor Galindo)</span>
+    </div>
+    <br>
+    <p><strong>VGBases</strong> es el productor musical que conoció a Zzoilo en una residencia de estudiantes. ¡Fue allí donde nació la canción!</p>
+  </div>
+
+  <!-- 3. AÑO -->
+  <div class="card c-amarillo" data-emoji="📅">
+    <div class="card-titulo"><span class="icon">📅</span> ¿Cuándo se publicó?</div>
+    <p>La versión original de Zzoilo salió el <strong>30 de diciembre de 2020</strong>.</p>
+    <br>
+    <p>El <em>remix</em> con Aitana se publicó el <strong>17 de agosto de 2021</strong>, ¡justo en pleno verano! Fue el éxito del verano de ese año en España.</p>
+    <br>
+    <span class="pill pill-amarillo">2020 · versión original</span>
+    <span class="pill pill-naranja">2021 · remix con Aitana</span>
+  </div>
+
+  <!-- 4. QUÉ CUENTA -->
+  <div class="card c-verde" data-emoji="💚">
+    <div class="card-titulo"><span class="icon">💚</span> ¿Qué nos cuenta la canción?</div>
+    <p>La canción habla de estar muy enamorado/a. El protagonista está tan contento que quiere salir a la calle a gritarlo a todo el mundo.</p>
+    <br>
+    <p>Cuenta que cuando mira a esa persona especial se le pone <em>"cara de tonto"</em>, y que quiere pedirle salir <strong>"como dos niños chicos"</strong>.</p>
+    <br>
+    <p>Todo el mensaje es de <strong>alegría, buen rollo y cero dramas</strong>, como dijo el propio Zzoilo.</p>
+  </div>
+
+  <!-- 5. TEMAS -->
+  <div class="card c-azul" data-emoji="💡">
+    <div class="card-titulo"><span class="icon">💡</span> Temas de la canción</div>
+    <ul>
+      <li>💕 <strong>El amor</strong> y los sentimientos positivos</li>
+      <li>😊 <strong>La alegría</strong> de estar enamorado/a</li>
+      <li>🗣️ <strong>Expresar lo que sentimos</strong> sin miedo ni vergüenza</li>
+      <li>🌍 <strong>El amor no tiene idioma</strong>: la canción usa palabras en varios idiomas</li>
+      <li>👫 <strong>La amistad</strong> que puede convertirse en algo más bonito</li>
+    </ul>
+  </div>
+
+  <!-- 6. IDIOMAS (tarjeta ancha) -->
+  <div class="card c-azul card-wide" data-emoji="🌍">
+    <div class="card-titulo"><span class="icon">🌍</span> ¡La canción habla en 4 idiomas!</div>
+    <p style="margin-bottom:10px;">Una de las cosas más especiales de <em>Mon Amour</em> es que usa palabras de amor en cuatro idiomas distintos para demostrar que el amor se entiende en todo el mundo:</p>
+    <div class="idiomas-grid">
+      <div class="idioma-card">
+        <div class="idioma-flag">🇫🇷</div>
+        <div class="idioma-nombre">Francés</div>
+        <div class="idioma-frase">"Mon amour, je t'aime"</div>
+        <div class="idioma-frase" style="color:#888; margin-top:3px; font-style:normal;">(Mi amor, te quiero)</div>
+      </div>
+      <div class="idioma-card">
+        <div class="idioma-flag">🏴󠁥󠁳󠁰󠁶󠁿</div>
+        <div class="idioma-nombre">Euskera</div>
+        <div class="idioma-frase">"Gogoko zaitut"</div>
+        <div class="idioma-frase" style="color:#888; margin-top:3px; font-style:normal;">(Te quiero)</div>
+      </div>
+      <div class="idioma-card">
+        <div class="idioma-flag">🇵🇹</div>
+        <div class="idioma-nombre">Portugués</div>
+        <div class="idioma-frase">"Eu gosto de você"</div>
+        <div class="idioma-frase" style="color:#888; margin-top:3px; font-style:normal;">(Me gustas)</div>
+      </div>
+      <div class="idioma-card">
+        <div class="idioma-flag">🇪🇸</div>
+        <div class="idioma-nombre">Español</div>
+        <div class="idioma-frase">"Te quiero de verdad"</div>
+        <div class="idioma-frase" style="color:#888; margin-top:3px; font-style:normal;">(I love you, truly)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. CURIOSIDADES (tarjeta ancha) -->
+  <div class="card c-lila card-wide" data-emoji="⭐">
+    <div class="card-titulo"><span class="icon">⭐</span> Curiosidades súper interesantes</div>
+    <div class="curiosidades-grid">
+      <div class="curio-item">
+        <span class="curio-emoji">📱</span>
+        <p>Aitana escuchó la canción original de Zzoilo y compartió parte de la letra en Twitter. Así fue como él se enteró y le propuso hacer el <em>remix</em> juntos.</p>
+      </div>
+      <div class="curio-item">
+        <span class="curio-emoji">⚡</span>
+        <p>Solo pasaron <strong>5 días</strong> desde que Zzoilo le escribió a Aitana hasta que ya estaban en Madrid grabando la canción juntos. ¡Rapidísimo!</p>
+      </div>
+      <div class="curio-item">
+        <span class="curio-emoji">🥇</span>
+        <p>El remix estuvo <strong>8 semanas número 1</strong> en España y también fue número 1 en México. Superó las <strong>850 millones de reproducciones</strong>.</p>
+      </div>
+      <div class="curio-item">
+        <span class="curio-emoji">🏆</span>
+        <p>Ganó el <strong>Premio Odeón 2022</strong> a la mejor canción pop española del año.</p>
+      </div>
+      <div class="curio-item">
+        <span class="curio-emoji">👨‍🍳</span>
+        <p>Antes de ser cantante, ¡Zzoilo estudió <strong>cocina</strong>! También estudió atletismo e imagen y sonido. Un chico con muchas inquietudes.</p>
+      </div>
+      <div class="curio-item">
+        <span class="curio-emoji">🎻</span>
+        <p>Zzoilo empezó a tocar el <strong>violín</strong> con tan solo 6 años. Después aprendió guitarra y ukelele. La música siempre estuvo en su vida.</p>
+      </div>
+      <div class="curio-item">
+        <span class="curio-emoji">✌️</span>
+        <p>Zzoilo tuvo que escribir su nombre con <strong>dos "z"</strong> porque en Spotify ya había otro artista llamado "Zoilo". ¡Menos mal que funcionó!</p>
+      </div>
+      <div class="curio-item">
+        <span class="curio-emoji">🎤</span>
+        <p>Aquellos conciertos con Aitana fueron las <strong>primeras veces</strong> que Zzoilo cantó en un escenario de verdad. ¡Qué manera de debutar!</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  Infografía educativa · <strong>Mon Amour</strong> · Zzoilo &amp; Aitana (2020–2021) · Para el aula de Primaria
+</footer>
+
+</body>
+</html>
